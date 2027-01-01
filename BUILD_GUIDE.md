@@ -13,6 +13,8 @@
 
 ---
 
+> **현재 상태(2027-01-01)**: Play 업로드 키(`upload-keystore.jks`)는 이미 별도로 생성해 보관 중이며, 서명된 v3.7.1 `.aab`도 빌드 완료되었습니다. 이 공개 저장소에는 아래 `Build Android AAB` 워크플로 파일(`.github/workflows/build-aab.yml`)만 두는 것을 권장합니다. `Create Upload Keystore (1회용)` 워크플로는 공개 저장소 Artifacts로 키가 노출될 수 있어 포함하지 않았습니다.
+
 ## 방법 A — GitHub Actions로 클라우드 빌드 (권장 · 설치 0)
 
 ### 0) 저장소 만들기
