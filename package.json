@@ -1,0 +1,21 @@
+{
+  "name": "legend-baduk",
+  "version": "3.7.1",
+  "private": true,
+  "description": "전설과 한판: 바둑 — Google Play Android shell (Capacitor)",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "assets:android": "capacitor-assets generate --android --iconBackgroundColor '#0B0B0C' --iconBackgroundColorDark '#0B0B0C' --splashBackgroundColor '#0B0B0C' --splashBackgroundColorDark '#0B0B0C' --logoSplashScale 0.25",
+    "aab:release": "cd android && ./gradlew bundleRelease",
+    "aab:debug": "cd android && ./gradlew bundleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

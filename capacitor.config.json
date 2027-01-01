@@ -1,0 +1,12 @@
+{
+  "appId": "com.legendbaduk.app",
+  "appName": "전설과 한판: 바둑",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -1,0 +1,14 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Capacitor가 생성하는 네이티브 프로젝트 (CI에서 매번 새로 생성)
+android/
+ios/
+
+# 서명 키 — 절대 커밋 금지! GitHub Secrets에만 보관
+*.jks
+*.keystore
+keystore.properties
+*.aab
+*.apk
