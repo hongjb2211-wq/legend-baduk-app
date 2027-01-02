@@ -2617,15 +2617,21 @@ function buildJumpPlatform(type, cfg, rng) {
     const m = mIco(1.55, 1, cfg.moon, 0, -1.36, 0); g.add(m);
     [[0.55, 0.1, 1.35, 0.42], [-0.7, 0.55, 1.05, 0.34], [0.1, 1.0, 0.95, 0.3]].forEach(q => { const cr = mIco(q[3], 0, 0xd9b53f, q[0], q[1] - 0.2, q[2]); cr.scale.set(1, 0.5, 1); g.add(cr); });
   } else if (type === 'star') {
-    const st = new THREE.Mesh(gStar(), mat(cfg.star)); st.scale.setScalar(1.75); st.rotation.x = -Math.PI / 2; st.position.y = -0.32; g.add(st);
-    g.add(mCyl(0.5, 0.6, 0.4, 8, 0xffb347, 0, -0.4, 0));
+    const st = new THREE.Mesh(gStar(), mat(cfg.star)); st.scale.setScalar(1.25); st.rotation.x = -Math.PI / 2; st.position.y = -0.3; g.add(st);
+    g.add(mCyl(0.34, 0.42, 0.5, 8, 0xffb347, 0, -0.5, 0));
+    [[0.9, 0.9], [-0.9, 0.9], [0.9, -0.9], [-0.9, -0.9]].forEach(q => g.add(mIco(0.16, 0, 0xffe066, q[0], -0.12, q[1])));
   } else {
     const isGold = type === 'gold' || type === 'goal';
     const ringC = isGold ? cfg.gold : cfg.tramp, padC = isGold ? cfg.goldPad : cfg.trampPad, rimC = isGold ? cfg.goldRim : cfg.rim;
     const ring = mTorus(1.5, 0.22, 6, 16, ringC); ring.rotation.x = Math.PI / 2; ring.position.y = -0.12; g.add(ring);
     g.add(mCyl(1.36, 1.36, 0.14, 14, padC, 0, -0.12, 0));
     const rim = mTorus(1.34, 0.13, 6, 16, rimC); rim.rotation.x = Math.PI / 2; rim.position.y = 0.0; g.add(rim);
-    [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]].forEach(q => g.add(mBox(0.2, 1.5, 0.2, ringC, q[0], -0.8, q[1])));
+    [[-1.05, -1.05], [1.05, -1.05], [-1.05, 1.05], [1.05, 1.05]].forEach(q => {
+      g.add(mBox(0.16, 0.62, 0.16, ringC, q[0], -0.44, q[1]));
+      g.add(mCyl(0.07, 0.07, 0.3, 5, 0xd8dee8, q[0] * 0.82, -0.2, q[1] * 0.82));
+    });
+    const emb = new THREE.Mesh(gStar(), mat(isGold ? 0xfff2b0 : 0xffffff));
+    emb.scale.setScalar(0.55); emb.rotation.x = -Math.PI / 2; emb.position.y = -0.03; g.add(emb);
     if (type === 'goal') {
       const portal = new THREE.Group();
       [0x9b5de5, 0x4d8ff7, 0x39c46d, 0xffe066, 0xff9a3c, 0xff5a5a].forEach((c, k) => { portal.add(mTorus(2.2 - k * 0.14, 0.12, 5, 22, c, { basic: true })); });
